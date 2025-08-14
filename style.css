@@ -1,0 +1,51 @@
+body {
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+#status-bar {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+#game-board {
+    display: grid;
+    /* Creates a 10x10 grid */
+    grid-template-columns: repeat(10, 40px);
+    grid-template-rows: repeat(10, 40px);
+    gap: 2px;
+    background-color: #333;
+    border: 3px solid #333;
+    padding: 5px;
+}
+
+.cell {
+    width: 40px;
+    height: 40px;
+    background-color: #ddd;
+    border: 1px solid #999;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.cell:hover {
+    background-color: #ccc;
+}
+
+/* Style for cells occupied by the player */
+.player-occupied {
+    background-color: #64b5f6; /* Light Blue */
+    border-color: #1976d2;
+}
+
+/* Style for the cell occupied by the bot */
+.bot-occupied {
+    background-color: #e57373; /* Light Coral */
+    border-color: #d32f2f;
+    border-radius: 50%; /* Makes the bot appear as a circle */
+}
