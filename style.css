@@ -15,9 +15,8 @@ body {
 
 #game-board {
     display: grid;
-    /* Creates a 10x10 grid */
-    grid-template-columns: repeat(10, 40px);
-    grid-template-rows: repeat(10, 40px);
+    grid-template-columns: repeat(10, 50px); /* Increased size slightly for better image visibility */
+    grid-template-rows: repeat(10, 50px);
     gap: 2px;
     background-color: #333;
     border: 3px solid #333;
@@ -25,27 +24,37 @@ body {
 }
 
 .cell {
-    width: 40px;
-    height: 40px;
-    background-color: #ddd;
+    width: 50px;
+    height: 50px;
     border: 1px solid #999;
     cursor: pointer;
-    transition: background-color 0.3s;
+
+    /* --- MODIFIED --- */
+    /* Set the default background to the free land image */
+    background-image: url('Free land.png');
+    background-size: cover; /* Ensures the image fills the entire cell */
+    background-position: center; /* Centers the image in the cell */
+    background-repeat: no-repeat; /* Prevents the image from tiling */
 }
 
 .cell:hover {
-    background-color: #ccc;
+    /* Adds a subtle border on hover instead of changing the background */
+    border: 2px solid #000;
 }
 
 /* Style for cells occupied by the player */
 .player-occupied {
-    background-color: #64b5f6; /* Light Blue */
+    /* --- MODIFIED --- */
+    /* Set the background to the city image */
+    background-image: url('City.png');
     border-color: #1976d2;
 }
 
 /* Style for the cell occupied by the bot */
 .bot-occupied {
-    background-color: #e57373; /* Light Coral */
+    /* --- MODIFIED --- */
+    /* Set the background to the tank image */
+    background-image: url('Tank.png');
     border-color: #d32f2f;
-    border-radius: 50%; /* Makes the bot appear as a circle */
+    /* Removed border-radius to keep the tank image square */
 }
